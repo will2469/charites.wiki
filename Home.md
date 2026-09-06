@@ -14,11 +14,38 @@ $$\mathbf{Linter} < \mathbf{Charites} < \mathbf{Developer\ Preference}$$
 
 Charites is **one step ahead of conventional linters** (evaluating relational graphs, design token resolution, and interaction data-flow), yet it **never infringes on developer preference, aesthetic taste, or brand identity**.
 
-> **The Runway Fashion Principle:**
-> In fashion, choreographers do not dictate subjective standards of model beauty or forbid avant-garde styles. Rather, they enforce professional runway attitude, posture mechanics, stride rhythm, and safety so the model does not trip over the hem or suffer a wardrobe failure.
-> Similarly, in Charites:
-> - **Brand & Aesthetic Freedom (The Met Gala):** Whether your design embraces *Neo-Brutalism*, *Minimalist Bento*, *Skeuomorphism*, or *Cyberpunk Neon*, you have full creative liberty.
-> - **Ergonomic & Structural Integrity:** Charites intervenes strictly when fundamental usability and safety are breached-such as tiny unclickable touch targets ($< 44\text{px}$), un-isolated async actions causing duplicate mutations, broken mobile keyboard submit paths, collapsed dark-mode elevation shadows, or inverted spatial spacing.
+> **The Charites Iceberg Principle:**
+> Web application quality follows an iceberg model: developers and users are captivated by the **first impression** above the waterline, but long-term user trust and retention are decided by the **runtime performance** submerged beneath it.
+>
+> ```text
+>                               ▲
+>                              / \
+>                             /   \
+>                            /     \
+>                           /       \
+>                          /  VISUAL \
+>   ======================/=========== \====================== WATERLINE (First Impression)
+>                        /   THEME      \
+>                       /     A11Y       \   ABOVE WATER (112 RULES)
+>                      /   RESPONSIVE     \  "What is Seen & Touched"
+>                     /     ERGONOMY       \  • Design token consistency (global.css SSOT)
+>                    /       BROWSER        \ • Fitts's Law touch ergonomics (>= 44x44px)
+>                   /         PWA / UX       \• Mobile viewport integrity (dvh, min-w-0)
+>                  /                          \
+>   ~~~~~~~~~~~~~~/~~~~~~~~~~~~~~~~~~~~~~~~~~~~\~~~~~~~~~~~~~~ DEVELOPER AWARENESS THRESHOLD
+>                /                              \
+>               /       CORE WEB VITALS          \   SUBMERGED MASS (64 RULES)
+>              /        & FRAMEWORK PERF          \  "What is Felt & Sustained"
+>             /                                    \ • Layout shift stability without jank (CLS)
+>            /    CLS  •  INP  •  LCP  •  PERF     \ • Main-thread interaction latency <50ms (INP)
+>           /                                       \• Critical asset discovery & preload (LCP)
+>          /  React Compiler • Astro Island • Oxide  \• Zero-JS hydration & VDOM hygiene
+>         /                                           \
+>        /─────────────────────────────────────────────\
+> ```
+>
+> - **Above the Waterline (Surface Presence - 112 Rules):** Solve what is seen and touched first. If an interface suffers from rogue hex codes, dark mode elevation collapse, iOS Safari auto-zoom traps, clipped mobile tables, or unclickable 24px icon buttons, users bounce immediately. Charites guarantees token and ergonomic integrity while granting full creative brand liberty.
+> - **Beneath the Waterline (Runtime Perception - 64 Rules):** Solve what is felt next. Once the visual presentation is pristine, user delight hinges on runtime execution: zero layout shift on asset load (CLS), sub-50ms main-thread responsiveness (INP), instant hero image paint (LCP), and leak-free framework compiler efficiency (React Compiler, Astro Islands, and Tailwind v4 Oxide).
 
 ### The Three Goddesses as Rule Domain Archetypes
 
@@ -60,8 +87,12 @@ flowchart TD
 | :--- | :---: | :--- |
 | `a11y` | 16 | [`a11y`](a11y) |
 | `browser` | 12 | [`browser`](browser) |
+| `cls` | 16 | [`cls`](cls) |
 | `ergonomy` | 4 | [`ergonomy`](ergonomy) |
+| `inp` | 16 | [`inp`](inp) |
+| `lcp` | 16 | [`lcp`](lcp) |
 | `mobile` | 5 | [`mobile`](mobile) |
+| `performance` | 16 | [`performance`](performance) |
 | `pwa` | 10 | [`pwa`](pwa) |
 | `responsive` | 17 | [`responsive`](responsive) |
 | `theme` | 32 | [`theme`](theme) |
@@ -101,15 +132,79 @@ flowchart TD
 | `browser.scrollbar-vendor-incomplete` | `browser` | `WARN` | Enforces bidirectional cross-engine scrollbar styling pairing between WebKit pseudo-elements and W3C standard properties | [`browser.scrollbar-vendor-incomplete`](browser.scrollbar-vendor-incomplete) |
 | `browser.user-agent-sniffing` | `browser` | `WARN` | Flags conditional branching based on navigator.userAgent string sniffing and enforces W3C capability/feature detection | [`browser.user-agent-sniffing`](browser.user-agent-sniffing) |
 | `browser.webkit-only-api` | `browser` | `WARN` | Flags direct invocation of WebKit-prefixed legacy APIs without standard W3C equivalents or graceful fallbacks | [`browser.webkit-only-api`](browser.webkit-only-api) |
+| `cls.client-only-hydration-pop` | `cls` | `WARN` | Astro client:only island lacks a slot='fallback' shell or reserved min-height container, causing hydration layout shift | [`cls.client-only-hydration-pop`](cls.client-only-hydration-pop) |
+| `cls.collapsible-height-jump` | `cls` | `WARN` | Collapsible accordion or drawer animates arbitrary max-height bounds instead of zero-shift CSS Grid | [`cls.collapsible-height-jump`](cls.collapsible-height-jump) |
+| `cls.dynamic-content-without-reserved-space` | `cls` | `WARN` | Dynamic widget or banner injected in document flow lacks reserved vertical dimensions (min-h/h), risking content reflow | [`cls.dynamic-content-without-reserved-space`](cls.dynamic-content-without-reserved-space) |
+| `cls.dynamic-table-reflow` | `cls` | `WARN` | Dynamic <table> lacks a statically inferable column sizing strategy, risking continuous column reflow | [`cls.dynamic-table-reflow`](cls.dynamic-table-reflow) |
+| `cls.font-display-missing` | `cls` | `ERROR` | Requires font-display descriptor on custom @font-face declarations to prevent FOIT reflow | [`cls.font-display-missing`](cls.font-display-missing) |
+| `cls.font-import-late-discovery` | `cls` | `WARN` | Warns when CSS @import is used for external font loading, delaying discovery and risking layout shift | [`cls.font-import-late-discovery`](cls.font-import-late-discovery) |
+| `cls.layout-trigger-animation` | `cls` | `WARN` | CSS @keyframes animation mutates layout-triggering geometry properties instead of GPU-composited transforms | [`cls.layout-trigger-animation`](cls.layout-trigger-animation) |
+| `cls.layout-trigger-transition` | `cls` | `WARN` | CSS transition targets layout-triggering geometry properties instead of GPU-composited transforms | [`cls.layout-trigger-transition`](cls.layout-trigger-transition) |
+| `cls.text-icon-late-reflow` | `cls` | `INFO` | Requires locked bounding dimensions on text-ligature icon elements to prevent text reflow | [`cls.text-icon-late-reflow`](cls.text-icon-late-reflow) |
+| `cls.unadjusted-font-metric` | `cls` | `INFO` | Recommends font metric overrides on fallback font declarations to reduce swap CLS | [`cls.unadjusted-font-metric`](cls.unadjusted-font-metric) |
+| `cls.unconstrained-carousel` | `cls` | `WARN` | Warns when carousel or slider containers lack bounded height or slide aspect-ratio constraints | [`cls.unconstrained-carousel`](cls.unconstrained-carousel) |
+| `cls.unreserved-ad-container` | `cls` | `WARN` | Warns when dynamic ad containers lack reserved vertical dimensions or initial skeleton placeholders | [`cls.unreserved-ad-container`](cls.unreserved-ad-container) |
+| `cls.unreserved-fixed-header` | `cls` | `WARN` | Fixed or sticky header lacks layout space compensation (pt/mt) on subsequent in-flow content or spacer block | [`cls.unreserved-fixed-header`](cls.unreserved-fixed-header) |
+| `cls.unsized-embed-frame` | `cls` | `WARN` | Warns when embedded media frames lack explicit dimensions or an aspect-ratio container wrapper | [`cls.unsized-embed-frame`](cls.unsized-embed-frame) |
+| `cls.unsized-image` | `cls` | `WARN` | Warns when image elements lack explicit dimensions, aspect-ratio, or Tailwind box sizing | [`cls.unsized-image`](cls.unsized-image) |
+| `cls.unstable-scrollbar-gutter` | `cls` | `INFO` | Root document scroller declares overflow-y: auto without scrollbar-gutter: stable, risking horizontal layout shifts | [`cls.unstable-scrollbar-gutter`](cls.unstable-scrollbar-gutter) |
 | `ergonomy.bottom-nav-thumb-unreachable` | `ergonomy` | `INFO` | Warns when primary call-to-action (CTA) buttons are exclusively located in the top mobile header without reachable alternatives in the bottom thumb zone | [`ergonomy.bottom-nav-thumb-unreachable`](ergonomy.bottom-nav-thumb-unreachable) |
 | `ergonomy.gesture-without-touch-action` | `ergonomy` | `WARN` | Enforces CSS touch-action declaration on elements with custom gesture swipe/drag event handlers | [`ergonomy.gesture-without-touch-action`](ergonomy.gesture-without-touch-action) |
 | `ergonomy.missing-inputmode-keyboard` | `ergonomy` | `INFO` | Enforces contextual virtual keyboard inputmode and type attributes on mobile form inputs (Tesler's Law) | [`ergonomy.missing-inputmode-keyboard`](ergonomy.missing-inputmode-keyboard) |
 | `ergonomy.tap-highlight-not-handled` | `ergonomy` | `INFO` | Flags clickable non-native custom elements lacking tactile tap feedback or tap-highlight management | [`ergonomy.tap-highlight-not-handled`](ergonomy.tap-highlight-not-handled) |
+| `inp.context-re-render-cascade` | `inp` | `WARN` | Passing an unmemoized inline object literal to Context.Provider value triggers cascading re-renders across all consumers | [`inp.context-re-render-cascade`](inp.context-re-render-cascade) |
+| `inp.expensive-render-computation` | `inp` | `WARN` | Expensive data transformations (chained .filter() and .sort()) execute synchronously in the render path without useMemo | [`inp.expensive-render-computation`](inp.expensive-render-computation) |
+| `inp.expensive-style-mutation` | `inp` | `WARN` | Continuous interaction handler imperatively mutates high-cost paint-sensitive style properties (boxShadow, filter, etc.) | [`inp.expensive-style-mutation`](inp.expensive-style-mutation) |
+| `inp.heavy-event-handler` | `inp` | `WARN` | Interactive event handler executes heavy synchronous operations (JSON.parse, Array.sort) without cooperative yields | [`inp.heavy-event-handler`](inp.heavy-event-handler) |
+| `inp.hydration-contention` | `inp` | `WARN` | Concurrently hydrating multiple Astro client:load islands saturates the main thread and spikes input delay | [`inp.hydration-contention`](inp.hydration-contention) |
+| `inp.hydration-heavy-island` | `inp` | `WARN` | Client island wraps excessive static DOM subtree forcing heavy virtual DOM reconciliation on the client | [`inp.hydration-heavy-island`](inp.hydration-heavy-island) |
+| `inp.large-interaction-layout-scope` | `inp` | `WARN` | Interactive overlay or drawer element lacks layout containment or native dialog isolation, triggering document-wide reflow on toggle | [`inp.large-interaction-layout-scope`](inp.large-interaction-layout-scope) |
+| `inp.layout-thrashing` | `inp` | `ERROR` | Sequential DOM style mutation followed by layout geometry reading triggers forced synchronous reflow | [`inp.layout-thrashing`](inp.layout-thrashing) |
+| `inp.missing-start-transition` | `inp` | `INFO` | Secondary non-urgent state update inside interactive handler should be wrapped in startTransition to prevent input lag | [`inp.missing-start-transition`](inp.missing-start-transition) |
+| `inp.missing-touch-action` | `inp` | `WARN` | Interactive element with custom pointer or touch gesture handlers lacks an explicit touch-action CSS policy | [`inp.missing-touch-action`](inp.missing-touch-action) |
+| `inp.render-blocking-script` | `inp` | `WARN` | External script element without defer, async, or type="module" synchronously blocks rendering and input responsiveness | [`inp.render-blocking-script`](inp.render-blocking-script) |
+| `inp.repeated-state-update` | `inp` | `WARN` | Repeated state updater calls inside loops breaking automatic batching trigger cascading re-renders | [`inp.repeated-state-update`](inp.repeated-state-update) |
+| `inp.sync-layout-effect` | `inp` | `WARN` | Synchronous non-geometrical computation in useLayoutEffect blocks browser paint and inflates presentation delay | [`inp.sync-layout-effect`](inp.sync-layout-effect) |
+| `inp.unbounded-collection-render` | `inp` | `WARN` | Scrollable collection container renders unbounded dynamic data via .map() without window virtualization or pagination limits | [`inp.unbounded-collection-render`](inp.unbounded-collection-render) |
+| `inp.unbounded-effect-deps` | `inp` | `ERROR` | Lifecycle hook useEffect/useLayoutEffect is missing a dependency array, triggering unbounded re-executions on every render | [`inp.unbounded-effect-deps`](inp.unbounded-effect-deps) |
+| `inp.unyielded-long-task` | `inp` | `WARN` | Long task processing large arrays without cooperative scheduling yields stalls main-thread responsiveness | [`inp.unyielded-long-task`](inp.unyielded-long-task) |
+| `lcp.blocked-critical-font` | `lcp` | `WARN` | Custom '@font-face' declaration lacks 'font-display: swap' or 'font-display: optional', risking FOIT (Flash of Invisible Text) and delaying LCP text paint | [`lcp.blocked-critical-font`](lcp.blocked-critical-font) |
+| `lcp.client-only-lcp-content` | `lcp` | `WARN` | Above-the-fold hero island declared with 'client:only' without an SSR fallback slot, eliminating server HTML and delaying LCP until client-side bundle execution | [`lcp.client-only-lcp-content`](lcp.client-only-lcp-content) |
+| `lcp.critical-head-style-bloat` | `lcp` | `WARN` | Inline '<style>' in '<head>' contains non-critical CSS selectors (footer, modal, dialog), inflating initial HTML payload and delaying LCP paint | [`lcp.critical-head-style-bloat`](lcp.critical-head-style-bloat) |
+| `lcp.external-font-discovery-delay` | `lcp` | `WARN` | External font stylesheet loaded without '<link rel="preconnect">' hints, adding 200ms-400ms connection handshake latency to LCP font discovery | [`lcp.external-font-discovery-delay`](lcp.external-font-discovery-delay) |
+| `lcp.heavy-raster-lcp-asset` | `lcp` | `WARN` | LCP candidate image uses legacy uncompressed raster format (.png, .bmp, .tiff, .gif); modern formats like WebP or AVIF should be served to reduce transfer size | [`lcp.heavy-raster-lcp-asset`](lcp.heavy-raster-lcp-asset) |
+| `lcp.image-source-density-mismatch` | `lcp` | `INFO` | Fixed-dimension LCP candidate image lacks aligned '1x, 2x' pixel density descriptors in 'srcset', risking blurry rendering or unoptimized asset delivery on high-DPI screens | [`lcp.image-source-density-mismatch`](lcp.image-source-density-mismatch) |
+| `lcp.lazy-loaded-lcp-image` | `lcp` | `ERROR` | Critical above-the-fold LCP candidate image has loading="lazy", delaying resource discovery and load initiation | [`lcp.lazy-loaded-lcp-image`](lcp.lazy-loaded-lcp-image) |
+| `lcp.lcp-content-visibility-suppression` | `lcp` | `ERROR` | Above-the-fold hero container specifies 'content-visibility: auto' or 'content-auto', suppressing initial paint and severely inflating LCP | [`lcp.lcp-content-visibility-suppression`](lcp.lcp-content-visibility-suppression) |
+| `lcp.legacy-critical-font-resource` | `lcp` | `WARN` | Custom '@font-face' declaration provides only legacy uncompressed font formats (.ttf, .otf, .eot) or deprioritizes WOFF2 in 'src:', inflating byte transfer payload | [`lcp.legacy-critical-font-resource`](lcp.legacy-critical-font-resource) |
+| `lcp.missing-critical-origin-hint` | `lcp` | `INFO` | Critical LCP visual asset loaded from third-party CDN origin without '<link rel="preconnect">' connection hint in '<head>' | [`lcp.missing-critical-origin-hint`](lcp.missing-critical-origin-hint) |
+| `lcp.missing-lcp-image-preload` | `lcp` | `INFO` | Delayed-discovery LCP image lacks <link rel="preload" as="image"> in document head to initiate early asset transfer | [`lcp.missing-lcp-image-preload`](lcp.missing-lcp-image-preload) |
+| `lcp.oversized-lcp-resource-selection` | `lcp` | `WARN` | Fluid responsive LCP candidate image lacks responsive 'srcset' and 'sizes' attributes, forcing mobile viewports to download oversized desktop assets | [`lcp.oversized-lcp-resource-selection`](lcp.oversized-lcp-resource-selection) |
+| `lcp.preload-font-cors-mismatch` | `lcp` | `ERROR` | Font preload '<link rel="preload" as="font">' lacks 'crossorigin' attribute, triggering browser cache discard and double network downloads | [`lcp.preload-font-cors-mismatch`](lcp.preload-font-cors-mismatch) |
+| `lcp.render-blocking-head-script` | `lcp` | `WARN` | External script in '<head>' without 'defer', 'async', or 'type="module"' synchronously blocks HTML parser and delays LCP candidate paint | [`lcp.render-blocking-head-script`](lcp.render-blocking-head-script) |
+| `lcp.undiscoverable-lcp-image` | `lcp` | `WARN` | Above-the-fold hero container loads primary image via CSS background without <link rel="preload"> in document head | [`lcp.undiscoverable-lcp-image`](lcp.undiscoverable-lcp-image) |
+| `lcp.unhinted-lcp-image-priority` | `lcp` | `WARN` | Above-the-fold LCP candidate image lacks fetchpriority="high", delaying bandwidth allocation in early network stream | [`lcp.unhinted-lcp-image-priority`](lcp.unhinted-lcp-image-priority) |
 | `mobile.fixed-action-obstruction` | `mobile` | `WARN` | Warns when fixed bottom elements lack compensating bottom padding on parent or content siblings, risking content obstruction | [`mobile.fixed-action-obstruction`](mobile.fixed-action-obstruction) |
 | `mobile.keyboard-viewport-risk` | `mobile` | `INFO` | Advises using dynamic viewport units (dvh/svh) on containers with inputs and fixed controls to prevent layout breaking when virtual keyboard appears | [`mobile.keyboard-viewport-risk`](mobile.keyboard-viewport-risk) |
 | `mobile.modal-viewport-lock` | `mobile` | `ERROR` | Detects modal dialog containers locked with overflow-hidden without an internal scrollable region on mobile viewports | [`mobile.modal-viewport-lock`](mobile.modal-viewport-lock) |
 | `mobile.orientation-lock-risk` | `mobile` | `INFO` | Advises against rigid screen orientation locking which restricts accessibility for mounted or assistive mobile setups (WCAG 2.2 SC 1.3.4) | [`mobile.orientation-lock-risk`](mobile.orientation-lock-risk) |
 | `mobile.pointer-events-block` | `mobile` | `WARN` | Warns when an ancestor declares pointer-events-none over interactive children without restoring pointer-events-auto on mobile | [`mobile.pointer-events-block`](mobile.pointer-events-block) |
+| `performance.astro-island-boundary-overlap` | `performance` | `WARN` | Mencegah konflik batas hidrasi pulau (island boundary overlap) dengan mewajibkan isolasi slot pada penyarangan komponen pulau interaktif. | [`performance.astro-island-boundary-overlap`](performance.astro-island-boundary-overlap) |
+| `performance.astro-over-prefetching` | `performance` | `WARN` | Mencegah pemborosan kuota data seluler dengan melarang penempatan strategi prefetch agresif (viewport/load) pada tautan navigasi sekunder atau footer. | [`performance.astro-over-prefetching`](performance.astro-over-prefetching) |
+| `performance.astro-unnecessary-client-directive` | `performance` | `ERROR` | Menegakkan prinsip Zero-JS Astro dengan melarang penambahan direktif hidrasi (client:*) pada komponen antarmuka yang murni statis. | [`performance.astro-unnecessary-client-directive`](performance.astro-unnecessary-client-directive) |
+| `performance.astro-unoptimized-local-image` | `performance` | `INFO` | Menganjurkan pemakaian komponen <Image /> dari astro:assets pada gambar lokal guna mengaktifkan konversi format modern dan kompresi build. | [`performance.astro-unoptimized-local-image`](performance.astro-unoptimized-local-image) |
+| `performance.react-context-domain-coupling` | `performance` | `WARN` | Context.Provider bundles over-coupled multi-domain state (> 5 fields), triggering cascading re-renders across all consumers on any property change | [`performance.react-context-domain-coupling`](performance.react-context-domain-coupling) |
+| `performance.react-derived-state-in-effect` | `performance` | `WARN` | Mencegah sinkronisasi derived state dari props atau state yang sudah ada melalui useEffect, yang memicu siklus perenderan sekunder ganda. | [`performance.react-derived-state-in-effect`](performance.react-derived-state-in-effect) |
+| `performance.react-effect-missing-cleanup` | `performance` | `ERROR` | Effect hook acquiring persistent resource (listener, interval, observer) lacks a symmetrical cleanup return function, causing memory leaks | [`performance.react-effect-missing-cleanup`](performance.react-effect-missing-cleanup) |
+| `performance.react-index-as-key` | `performance` | `WARN` | Using array index as 'key' in dynamic collection mapping breaks VDOM reconciliation when items reorder or mutate | [`performance.react-index-as-key`](performance.react-index-as-key) |
+| `performance.react-inline-prop-memo` | `performance` | `WARN` | Passing inline object, array, or function literal to memoized component bypasses shallow memoization on every parent render | [`performance.react-inline-prop-memo`](performance.react-inline-prop-memo) |
+| `performance.react-redundant-function-memoization` | `performance` | `INFO` | Mengaudit penggunaan useCallback pada callback yang hanya dikonsumsi oleh elemen native HTML tanpa konsumen peka identitas referensial. | [`performance.react-redundant-function-memoization`](performance.react-redundant-function-memoization) |
+| `performance.react-static-heavy-import` | `performance` | `WARN` | Mengaudit pernyataan impor statis modul berukuran besar di tingkat atas yang membengkakkan bundel JavaScript awal dan mewajibkan pemisahan kode via React.lazy() dan <Suspense>. | [`performance.react-static-heavy-import`](performance.react-static-heavy-import) |
+| `performance.react-unstable-hook-reference` | `performance` | `WARN` | Mengaudit custom hook yang mengembalikan referensi fungsi tidak stabil tanpa dibungkus useCallback, yang memicu re-render loop pada komponen konsumen. | [`performance.react-unstable-hook-reference`](performance.react-unstable-hook-reference) |
+| `performance.tailwind-duplicate-arbitrary-rules` | `performance` | `WARN` | Menganjurkan penggunaan utilitas skala inti bawaan Tailwind v4 alih-alih nilai arbitrary sembarang yang menghasilkan deklarasi CSS duplikat. | [`performance.tailwind-duplicate-arbitrary-rules`](performance.tailwind-duplicate-arbitrary-rules) |
+| `performance.tailwind-duplicate-utility-definition` | `performance` | `WARN` | Mencegah duplikasi deklarasi utilitas CSS kustom (@utility) yang properti dan nilainya sudah disediakan oleh utilitas core bawaan Tailwind CSS v4. | [`performance.tailwind-duplicate-utility-definition`](performance.tailwind-duplicate-utility-definition) |
+| `performance.tailwind-dynamic-class-concatenation` | `performance` | `ERROR` | Mencegah penggabungan string nama kelas dinamis parsial yang merusak deteksi compiler scanner Tailwind CSS v4 (Oxide engine). | [`performance.tailwind-dynamic-class-concatenation`](performance.tailwind-dynamic-class-concatenation) |
+| `performance.tailwind-untracked-package-source` | `performance` | `ERROR` | Mewajibkan pendaftaran direktif @source pada berkas CSS root Tailwind v4 ketika mengimpor paket workspace monorepo eksternal. | [`performance.tailwind-untracked-package-source`](performance.tailwind-untracked-package-source) |
 | `pwa.apple-meta-missing` | `pwa` | `WARN` | Warns when an HTML document head with a Web App Manifest is missing Apple WebKit standalone meta tags (apple-mobile-web-app-capable and apple-touch-icon) | [`pwa.apple-meta-missing`](pwa.apple-meta-missing) |
 | `pwa.icon-maskable-missing` | `pwa` | `WARN` | Warns when a Web App Manifest defines icons but none has purpose: 'maskable' for Android adaptive launcher icons | [`pwa.icon-maskable-missing`](pwa.icon-maskable-missing) |
 | `pwa.insecure-context-resource` | `pwa` | `ERROR` | Errors when a resource element loads assets over an insecure HTTP protocol (http://) in violation of W3C Secure Contexts | [`pwa.insecure-context-resource`](pwa.insecure-context-resource) |
@@ -271,9 +366,44 @@ flowchart TD
 ### Testing Tier Flow:
 1. **Layer 1 (Subsystem Units):** Validates deterministic lexing, zero-panic parsing, graph cycle detection (`ErrCycleDetected`), and traversal recursion budget limits (`ErrEvaluationBudgetExceeded`).
 2. **Layer 2 (1-SSOT Golden Tri-Corpus):** Every static analysis rule is tested against an exhaustive 17-pattern matrix in `tests/correctness/<rule-id>/`:
-   - **Positive (P1-P5):** Obvious, indirect, helper-wrapped, deeply nested, and aliased violations.
-   - **Negative (N1-N5):** Valid tokens, explicit ignore directives, third-party libraries, standard HTML, and untokenized custom values (the Banana Test).
-   - **Adversarial (A1-A7):** Template literal interpolations, ternary conditionals, spread props, dynamic classes, variable shadowing, and cyclic references.
+
+```mermaid
+flowchart TD
+    subgraph GoldenCorpus ["Canonical 1-SSOT Tri-Corpus Architecture (tests/correctness/<rule_id>/)"]
+        subgraph P ["Positive Corpus (positive/) - Verified True Positives"]
+            P1["P1: Obvious Direct Violation"]
+            P2["P2: Indirect / Variant Concatenation"]
+            P3["P3: Helper / clsx / cn Wrapper"]
+            P4["P4: Deeply Nested Elements"]
+            P5["P5: Aliased Imports / Re-exports"]
+        end
+        subgraph N ["Negative Corpus (negative/) - Zero False Positives"]
+            N1["N1: Valid Design Tokens"]
+            N2["N2: Explicit charites:ignore Directive"]
+            N3["N3: Third-Party / Vendor Components"]
+            N4["N4: Clean Semantic HTML"]
+            N5["N5: Untokenized Custom Values (Banana Test)"]
+        end
+        subgraph A ["Adversarial Corpus (adversarial/) - Anti-Evasion Resilience"]
+            A1["A1: Template Literal Interpolations"]
+            A2["A2: Ternary Conditional Expressions"]
+            A3["A3: Spread Properties & Dynamic Overrides"]
+            A4["A4: Dynamic Object Class Syntax"]
+            A5["A5: Shadowed Variable Identifiers"]
+            A6["A6: Nested Closures & HOC Wrappers"]
+            A7["A7: Obfuscated Classes & Cyclic Tokens"]
+        end
+    end
+
+    P --> TestRunner["Automated Runner (rule_test.go)"]
+    N --> TestRunner
+    A --> TestRunner
+    TestRunner --> Gates["Quality Gates: Zero Panic, Zero False-Positive, Zero Bypass"]
+```
+
+   - **Positive Fixtures (P1-P5):** Obvious, indirect, helper-wrapped, deeply nested, and aliased violations. Verified to trigger diagnostics at exact lines and column spans.
+   - **Negative Fixtures (N1-N5):** Valid tokens, explicit ignore directives, third-party libraries, standard HTML, and untokenized custom values (the Banana Test). Verified to produce zero diagnostics.
+   - **Adversarial Fixtures (A1-A7):** Template literal interpolations, ternary conditionals, spread props, dynamic classes, variable shadowing, and cyclic references. Verified to prevent bypass.
 3. **Layer 3 (Monorepo Integration):** Validates end-to-end multi-scope token resolution (`:root` vs `.dark`), upward directory walks, and CLI output rendering in `tests/token_integration_test.go`.
 4. **Layer 4 (Continuous Fuzzing):** Employs native Go 1.26 fuzzing (`tests/fuzz/css_fuzz_test.go`) over tens of thousands of malformed mutations to guarantee memory safety and crash resilience.
 

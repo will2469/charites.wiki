@@ -49,6 +49,29 @@
 </details>
 
 <details open>
+<summary><b>Cls</b> (16 rules)</summary>
+
+* [**Cls Overview**](cls)
+* [`cls.client-only-hydration-pop`](cls.client-only-hydration-pop)
+* [`cls.collapsible-height-jump`](cls.collapsible-height-jump)
+* [`cls.dynamic-content-without-reserved-space`](cls.dynamic-content-without-reserved-space)
+* [`cls.dynamic-table-reflow`](cls.dynamic-table-reflow)
+* [`cls.font-display-missing`](cls.font-display-missing)
+* [`cls.font-import-late-discovery`](cls.font-import-late-discovery)
+* [`cls.layout-trigger-animation`](cls.layout-trigger-animation)
+* [`cls.layout-trigger-transition`](cls.layout-trigger-transition)
+* [`cls.text-icon-late-reflow`](cls.text-icon-late-reflow)
+* [`cls.unadjusted-font-metric`](cls.unadjusted-font-metric)
+* [`cls.unconstrained-carousel`](cls.unconstrained-carousel)
+* [`cls.unreserved-ad-container`](cls.unreserved-ad-container)
+* [`cls.unreserved-fixed-header`](cls.unreserved-fixed-header)
+* [`cls.unsized-embed-frame`](cls.unsized-embed-frame)
+* [`cls.unsized-image`](cls.unsized-image)
+* [`cls.unstable-scrollbar-gutter`](cls.unstable-scrollbar-gutter)
+
+</details>
+
+<details open>
 <summary><b>Ergonomy</b> (4 rules)</summary>
 
 * [**Ergonomy Overview**](ergonomy)
@@ -56,6 +79,52 @@
 * [`ergonomy.gesture-without-touch-action`](ergonomy.gesture-without-touch-action)
 * [`ergonomy.missing-inputmode-keyboard`](ergonomy.missing-inputmode-keyboard)
 * [`ergonomy.tap-highlight-not-handled`](ergonomy.tap-highlight-not-handled)
+
+</details>
+
+<details open>
+<summary><b>Inp</b> (16 rules)</summary>
+
+* [**Inp Overview**](inp)
+* [`inp.context-re-render-cascade`](inp.context-re-render-cascade)
+* [`inp.expensive-render-computation`](inp.expensive-render-computation)
+* [`inp.expensive-style-mutation`](inp.expensive-style-mutation)
+* [`inp.heavy-event-handler`](inp.heavy-event-handler)
+* [`inp.hydration-contention`](inp.hydration-contention)
+* [`inp.hydration-heavy-island`](inp.hydration-heavy-island)
+* [`inp.large-interaction-layout-scope`](inp.large-interaction-layout-scope)
+* [`inp.layout-thrashing`](inp.layout-thrashing)
+* [`inp.missing-start-transition`](inp.missing-start-transition)
+* [`inp.missing-touch-action`](inp.missing-touch-action)
+* [`inp.render-blocking-script`](inp.render-blocking-script)
+* [`inp.repeated-state-update`](inp.repeated-state-update)
+* [`inp.sync-layout-effect`](inp.sync-layout-effect)
+* [`inp.unbounded-collection-render`](inp.unbounded-collection-render)
+* [`inp.unbounded-effect-deps`](inp.unbounded-effect-deps)
+* [`inp.unyielded-long-task`](inp.unyielded-long-task)
+
+</details>
+
+<details open>
+<summary><b>Lcp</b> (16 rules)</summary>
+
+* [**Lcp Overview**](lcp)
+* [`lcp.blocked-critical-font`](lcp.blocked-critical-font)
+* [`lcp.client-only-lcp-content`](lcp.client-only-lcp-content)
+* [`lcp.critical-head-style-bloat`](lcp.critical-head-style-bloat)
+* [`lcp.external-font-discovery-delay`](lcp.external-font-discovery-delay)
+* [`lcp.heavy-raster-lcp-asset`](lcp.heavy-raster-lcp-asset)
+* [`lcp.image-source-density-mismatch`](lcp.image-source-density-mismatch)
+* [`lcp.lazy-loaded-lcp-image`](lcp.lazy-loaded-lcp-image)
+* [`lcp.lcp-content-visibility-suppression`](lcp.lcp-content-visibility-suppression)
+* [`lcp.legacy-critical-font-resource`](lcp.legacy-critical-font-resource)
+* [`lcp.missing-critical-origin-hint`](lcp.missing-critical-origin-hint)
+* [`lcp.missing-lcp-image-preload`](lcp.missing-lcp-image-preload)
+* [`lcp.oversized-lcp-resource-selection`](lcp.oversized-lcp-resource-selection)
+* [`lcp.preload-font-cors-mismatch`](lcp.preload-font-cors-mismatch)
+* [`lcp.render-blocking-head-script`](lcp.render-blocking-head-script)
+* [`lcp.undiscoverable-lcp-image`](lcp.undiscoverable-lcp-image)
+* [`lcp.unhinted-lcp-image-priority`](lcp.unhinted-lcp-image-priority)
 
 </details>
 
@@ -68,6 +137,29 @@
 * [`mobile.modal-viewport-lock`](mobile.modal-viewport-lock)
 * [`mobile.orientation-lock-risk`](mobile.orientation-lock-risk)
 * [`mobile.pointer-events-block`](mobile.pointer-events-block)
+
+</details>
+
+<details open>
+<summary><b>Performance</b> (16 rules)</summary>
+
+* [**Performance Overview**](performance)
+* [`performance.astro-island-boundary-overlap`](performance.astro-island-boundary-overlap)
+* [`performance.astro-over-prefetching`](performance.astro-over-prefetching)
+* [`performance.astro-unnecessary-client-directive`](performance.astro-unnecessary-client-directive)
+* [`performance.astro-unoptimized-local-image`](performance.astro-unoptimized-local-image)
+* [`performance.react-context-domain-coupling`](performance.react-context-domain-coupling)
+* [`performance.react-derived-state-in-effect`](performance.react-derived-state-in-effect)
+* [`performance.react-effect-missing-cleanup`](performance.react-effect-missing-cleanup)
+* [`performance.react-index-as-key`](performance.react-index-as-key)
+* [`performance.react-inline-prop-memo`](performance.react-inline-prop-memo)
+* [`performance.react-redundant-function-memoization`](performance.react-redundant-function-memoization)
+* [`performance.react-static-heavy-import`](performance.react-static-heavy-import)
+* [`performance.react-unstable-hook-reference`](performance.react-unstable-hook-reference)
+* [`performance.tailwind-duplicate-arbitrary-rules`](performance.tailwind-duplicate-arbitrary-rules)
+* [`performance.tailwind-duplicate-utility-definition`](performance.tailwind-duplicate-utility-definition)
+* [`performance.tailwind-dynamic-class-concatenation`](performance.tailwind-dynamic-class-concatenation)
+* [`performance.tailwind-untracked-package-source`](performance.tailwind-untracked-package-source)
 
 </details>
 
