@@ -4,11 +4,62 @@ Welcome to the **Charites Static Analysis Rule Catalog**. Charites is an ultra-f
 
 ---
 
+##  The Greek Mythology of Charites: Why This Name?
+
+In Greek mythology, the **Charites** ($\text{Χάριτες}$ / *The Three Graces*: **Aglaea** / Splendor, **Euphrosyne** / Mirth, and **Thalia** / Bloom) are the goddesses of charm, grace, beauty, joy, and visual elegance. Companions of Aphrodite and craftswomen of Olympian splendor, the Charites bring harmony, proportion, and delightful aesthetic design to all human and divine creations.
+
+In modern software engineering, Charites occupies a unique, highly respectful position:
+
+$$\mathbf{Linter} < \mathbf{Charites} < \mathbf{Developer\ Preference}$$
+
+Charites is **one step ahead of conventional linters** (evaluating relational graphs, design token resolution, and interaction data-flow), yet it **never infringes on developer preference, aesthetic taste, or brand identity**.
+
+> **The Runway Fashion Principle:**
+> In fashion, choreographers do not dictate subjective standards of model beauty or forbid avant-garde styles. Rather, they enforce professional runway attitude, posture mechanics, stride rhythm, and safety so the model does not trip over the hem or suffer a wardrobe failure.
+> Similarly, in Charites:
+> - **Brand & Aesthetic Freedom (The Met Gala):** Whether your design embraces *Neo-Brutalism*, *Minimalist Bento*, *Skeuomorphism*, or *Cyberpunk Neon*, you have full creative liberty.
+> - **Ergonomic & Structural Integrity:** Charites intervenes strictly when fundamental usability and safety are breached-such as tiny unclickable touch targets ($< 44\text{px}$), un-isolated async actions causing duplicate mutations, broken mobile keyboard submit paths, collapsed dark-mode elevation shadows, or inverted spatial spacing.
+
+### The Three Goddesses as Rule Domain Archetypes
+
+Each of the Three Graces personifies a foundational static analysis domain in Charites:
+
+```mermaid
+flowchart TD
+    subgraph CHARITES [" CHARITES (The Three Graces of Frontend Engineering)"]
+        direction TB
+        A[" AGLAEA (Splendor & Radiance)\nCategory: theme.*\nDomain: Visual Grace, Token Governance & Contrast Safety"]
+        E[" EUPHROSYNE (Joy & Delight)\nCategory: ux.*\nDomain: Cognitive Flow, Spatial Rhythm & Interaction Safety"]
+        T[" THALIA (Festivity & Flourishing)\nCategory: a11y.* & responsive.*\nDomain: Universal Access & Inclusive Ergonomics"]
+    end
+```
+
+#### 1.  Aglaea (Splendor & Radiance) $\longrightarrow$ `theme.*` Rules
+*Aglaea represents visual elegance, harmony of form, and the purity of light.*
+- **Architectural Role:** Acts as the dress code guardian of the design system (the *Met Gala* manifesto declared in `global.css`).
+- **Invariant Scope:** Eliminates arbitrary color/scalar leaks (`theme.hardcode-color`), ensures dark/light theme parity without elevation collapse (`theme.shadow-without-border-dark`), resolves multi-theme tokens, and prevents specificity clashes between Tailwind v3 and v4.
+- **Creative Freedom:** Choose any palette, gradient, or theme mode-as long as it is tokenized and consistent across your application.
+
+#### 2.  Euphrosyne (Joy & Delight) $\longrightarrow$ `ux.*` Rules
+*Euphrosyne represents good cheer, seamless ease of living, and freedom from user frustration.*
+- **Architectural Role:** Protects the user's cognitive flow, spatial rhythm, and interaction state safety.
+- **Invariant Scope:** Prevents duplicate form mutations via async reentry guards (`ux.submit-feedback-missing`), eliminates infinite loading spinners on network failures (`ux.unbounded-async-flag`), maintains natural spatial hierarchy ($\text{Micro} < \text{Meso} < \text{Macro}$ via `ux.spacing-inversion`), ensures inline links are clearly discernible in prose (`ux.camouflaged-link`), and protects state persistence in multi-step workflows (`ux.wizard-state-not-persisted`).
+- **Creative Freedom:** Style your components in any aesthetic movement-as long as the interaction body language remains transparent, communicative, and safe for the user.
+
+#### 3.  Thalia (Festivity & Flourishing) $\longrightarrow$ `a11y.*` & `responsive.*` Rules
+*Thalia represents abundance, social harmony, and opening the celebration to everyone without barrier.*
+- **Architectural Role:** Ensures universal accessibility and touch-first ergonomics across all devices and physical capabilities.
+- **Invariant Scope:** Enforces Apple HIG / WCAG 2.2 touch targets ($\ge 44 \times 44\text{px}$ via `a11y.touch-target-size`), safeguards mobile viewports against iOS Safari auto-zoom traps (`a11y.input-ios-zoom-hazard`), links form errors programmatically (`a11y.error-not-announced`), and eliminates modal keyboard traps (`a11y.keyboard-trap-missing-escape`).
+- **Creative Freedom:** Build any layout while guaranteeing that screen reader users, keyboard navigators, and mobile touch users participate with equal dignity.
+
+---
+
 ## Categories
 
 | Category | Rules Count | Documentation |
 | :--- | :---: | :--- |
 | `a11y` | 16 | [`a11y`](a11y) |
+| `browser` | 12 | [`browser`](browser) |
 | `theme` | 32 | [`theme`](theme) |
 
 ---
@@ -33,6 +84,18 @@ Welcome to the **Charites Static Analysis Rule Catalog**. Charites is an ultra-f
 | `a11y.placeholder-as-label` | `a11y` | `ERROR` | Flags form inputs relying solely on placeholder attributes without a persistent label or accessible name (WCAG 3.3.2) | [`a11y.placeholder-as-label`](a11y.placeholder-as-label) |
 | `a11y.touch-target-size` | `a11y` | `WARN` | Enforces minimum 44x44px physical touch target size on interactive controls (Apple HIG / WCAG 2.5.8) | [`a11y.touch-target-size`](a11y.touch-target-size) |
 | `a11y.touch-target-spacing` | `a11y` | `WARN` | Enforces at least 8px spacing between adjacent interactive elements to prevent miss-taps (WCAG 2.5.8) | [`a11y.touch-target-spacing`](a11y.touch-target-spacing) |
+| `browser.appearance-native-override` | `browser` | `WARN` | Enforces explicit appearance-none on form controls with custom styling to prevent WebKit/Safari native UI clashes | [`browser.appearance-native-override`](browser.appearance-native-override) |
+| `browser.chrome-only-api` | `browser` | `WARN` | Flags reliance on Chromium-exclusive APIs without cross-browser fallbacks for Firefox and Safari | [`browser.chrome-only-api`](browser.chrome-only-api) |
+| `browser.date-input-format-assumption` | `browser` | `ERROR` | Prohibits localized string splitting assumptions on HTML5 date input values in favor of normative ISO 8601 parsing | [`browser.date-input-format-assumption`](browser.date-input-format-assumption) |
+| `browser.experimental-api-no-featuredetect` | `browser` | `ERROR` | Detects invocation of experimental Web APIs without runtime feature detection guards | [`browser.experimental-api-no-featuredetect`](browser.experimental-api-no-featuredetect) |
+| `browser.firefox-only-api` | `browser` | `WARN` | Flags usage of legacy Gecko/Firefox-exclusive DOM extensions and APIs without standard W3C equivalents | [`browser.firefox-only-api`](browser.firefox-only-api) |
+| `browser.hover-only-interaction` | `browser` | `ERROR` | Ensures interactive actions and state reveals have keyboard and touch counterparts instead of relying solely on hover | [`browser.hover-only-interaction`](browser.hover-only-interaction) |
+| `browser.non-passive-scroll-listener` | `browser` | `WARN` | Enforces { passive: true } option on touch and wheel event listeners to prevent main thread scroll blocking | [`browser.non-passive-scroll-listener`](browser.non-passive-scroll-listener) |
+| `browser.obsolete-vendor-prefix` | `browser` | `WARN` | Detects obsolete CSS vendor prefixes and incomplete -webkit-line-clamp multi-line truncation triads | [`browser.obsolete-vendor-prefix`](browser.obsolete-vendor-prefix) |
+| `browser.safari-only-api` | `browser` | `WARN` | Flags unguarded Apple WebKit/Safari-proprietary APIs without universal web platform fallbacks | [`browser.safari-only-api`](browser.safari-only-api) |
+| `browser.scrollbar-vendor-incomplete` | `browser` | `WARN` | Enforces bidirectional cross-engine scrollbar styling pairing between WebKit pseudo-elements and W3C standard properties | [`browser.scrollbar-vendor-incomplete`](browser.scrollbar-vendor-incomplete) |
+| `browser.user-agent-sniffing` | `browser` | `WARN` | Flags conditional branching based on navigator.userAgent string sniffing and enforces W3C capability/feature detection | [`browser.user-agent-sniffing`](browser.user-agent-sniffing) |
+| `browser.webkit-only-api` | `browser` | `WARN` | Flags direct invocation of WebKit-prefixed legacy APIs without standard W3C equivalents or graceful fallbacks | [`browser.webkit-only-api`](browser.webkit-only-api) |
 | `theme.apply-bloat` | `theme` | `WARN` | Detects excessive use of @apply with more than 8 utility classes in CSS or style blocks | [`theme.apply-bloat`](theme.apply-bloat) |
 | `theme.backdrop-blur-hardcode` | `theme` | `WARN` | Detects hardcoded arbitrary blur and backdrop-blur scalars in Tailwind utility classes | [`theme.backdrop-blur-hardcode`](theme.backdrop-blur-hardcode) |
 | `theme.chart-color-hardcode` | `theme` | `ERROR` | Detects hardcoded color values on chart visualization components | [`theme.chart-color-hardcode`](theme.chart-color-hardcode) |
